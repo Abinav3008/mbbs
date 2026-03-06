@@ -1610,6 +1610,149 @@ footer .container span {
   font-size: 1rem;
 }
 
+/* ---------- Dashboard Top Welcome Banner ---------- */
+.dashboard-welcome-banner {
+  background: linear-gradient(135deg, #1363C6 0%, #3b82f6 100%);
+  border-radius: 24px;
+  padding: 1.75rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+.dashboard-welcome-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.16), transparent 60%);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.dashboard-welcome-banner::after {
+  content: '';
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.12), transparent 70%);
+  right: -60px;
+  bottom: -80px;
+  pointer-events: none;
+}
+
+.dashboard-welcome-banner .welcome-banner-left,
+.dashboard-welcome-banner .welcome-banner-right {
+  position: relative;
+  z-index: 1;
+}
+
+.welcome-banner-left {
+  max-width: 60%;
+}
+
+.welcome-banner-datetime {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.35);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.35);
+}
+
+.welcome-banner-title {
+  margin-top: 1rem;
+  margin-bottom: 0.35rem;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.welcome-banner-subtitle {
+  margin: 0;
+  font-size: 1rem;
+  opacity: 0.95;
+}
+
+.welcome-banner-subtitle span {
+  font-weight: 700;
+}
+
+.welcome-banner-right {
+  flex: 0 0 auto;
+  max-width: 160px;
+}
+
+.welcome-banner-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 16px 35px rgba(15, 23, 42, 0.45));
+}
+
+@media (max-width: 991.98px) {
+  .dashboard-welcome-banner {
+    padding: 1.5rem 1.5rem;
+  }
+
+  .welcome-banner-left {
+    max-width: 100%;
+  }
+
+  .welcome-banner-title {
+    font-size: 1.5rem;
+  }
+
+  .welcome-banner-right {
+    max-width: 140px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .dashboard-welcome-banner {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .welcome-banner-left {
+    max-width: 100%;
+  }
+
+  .welcome-banner-title {
+    font-size: 1.35rem;
+  }
+
+  .welcome-banner-right {
+    max-width: 110px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .dashboard-welcome-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.4rem 1.25rem;
+  }
+
+  .welcome-banner-right {
+    align-self: center;
+    max-width: 130px;
+  }
+
+  .welcome-banner-datetime {
+    font-size: 0.7rem;
+  }
+}
+
 /* ---------- Scrollbar Styles ---------- */
 ::-webkit-scrollbar {
   width: 8px;

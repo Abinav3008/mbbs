@@ -1,23 +1,59 @@
 @extends('layouts.app1')
 
 @section('content')
+@php
+    $doctor = auth()->user();
+    $doctorName = $doctor->name ?? 'Doctor';
+@endphp
+
 <div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-header">{{ __('Dashboard') }}</div>
-
-                <div class="card-body">
-                    @if (session('status'))
-                        <div class="alert alert-success" role="alert">
-                            {{ session('status') }}
-                        </div>
-                    @endif
-
-                    {{ __('You are logged in !')  }} {{auth()->user()->name}}
+    {{-- Welcome banner --}}
+    <div class="row justify-content-center mb-4">
+        <div class="col-lg-10">
+            <div class="dashboard-welcome-banner shadow-lg">
+                <div class="welcome-banner-left">
+                    <div class="welcome-banner-datetime" id="welcome-banner-datetime">
+                        {{ now()->format('M d, Y h:i A') }}
+                    </div>
+                    <h2 class="welcome-banner-title">
+                        Good Day, Dr. {{ $doctorName }}!
+                    </h2>
+                    <p class="welcome-banner-subtitle">
+                        Have a Nice <span id="welcome-banner-weekday">{{ now()->format('l') }}</span>
+                    </p>
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        function updateWelcomeBannerDateTime() {
+            const now = new Date();
+
+            const dateTimeElement = document.getElementById('welcome-banner-datetime');
+            const weekdayElement = document.getElementById('welcome-banner-weekday');
+
+            if (dateTimeElement) {
+                const options = {
+                    year: 'numeric',
+                    month: 'short',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                };
+                dateTimeElement.textContent = now.toLocaleString(undefined, options);
+            }
+
+            if (weekdayElement) {
+                const weekday = now.toLocaleDateString(undefined, { weekday: 'long' });
+                weekdayElement.textContent = weekday;
+            }
+        }
+
+        updateWelcomeBannerDateTime();
+        setInterval(updateWelcomeBannerDateTime, 60000);
+    });
+</script>
 @endsection
