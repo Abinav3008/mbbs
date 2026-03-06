@@ -16,7 +16,16 @@
                         {{ now()->format('M d, Y h:i A') }}
                     </div>
                     <h2 class="welcome-banner-title">
-                        Good Day, Dr. {{ $doctorName }}!
+                        Good Day,
+                        @if ($doctor && $doctor->role === 'doctor')
+                            Dr. {{ $doctorName }}!
+                        @elseif ($doctor && $doctor->role === 'hospital')
+                            {{ $doctorName }}!
+                        @elseif ($doctor && $doctor->role === 'super_admin')
+                            Admin {{ $doctorName }}!
+                        @else
+                            {{ $doctorName }}!
+                        @endif
                     </h2>
                     <p class="welcome-banner-subtitle">
                         Have a Nice <span id="welcome-banner-weekday">{{ now()->format('l') }}</span>
