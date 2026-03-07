@@ -503,46 +503,194 @@
 
 <div class="booking-container">
 
-<div class="page-header">
-    <h1>📋 Patient Bookings</h1>
-    <p>Showing {{ $booking_list->count() }} records</p>
+<div class="page-header" style="display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 32px;">
+    <div>
+        <div style="display: flex; align-items: center; gap: 18px;">
+            <h1 style="font-size:2.1rem;font-weight:900;color:#1e3a8a;line-height:1.1;margin:0;">
+                Patient Bookings
+            </h1>
+            <span style="background: #e0edfb; color: #1566d4; font-weight:700; font-size: 1.02rem; border-radius: 999px; padding: 5px 18px 5px 18px; box-shadow: 0 2px 8px rgba(19,99,198,0.07); display: inline-block;">
+                {{ $booking_list->count() }} {{ Str::plural('Record', $booking_list->count()) }}
+            </span>
+        </div>
+        <div style="font-size:1rem; color:#64748b; margin-top:6px; letter-spacing:.01em; font-weight: 400;">
+            Manage and track patient appointments
+        </div>
+    </div>
 </div>
 
 {{--  SEARCH / FILTER --}}
-<div class="search-box">
-<form method="GET">
-    <div class="search-row">
-        <input type="date"
-               name="date"
-               value="{{ request('date') }}"
-               class="form-control"
-               style="max-width:200px"
-               placeholder="Select Date">
+<style>
+    .filter-bar-modern {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        flex-wrap: wrap;
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px 0 rgba(19,99,198,0.07);
+        padding: 18px 28px;
+        margin-bottom: 28px;
+    }
+    .filter-bar-modern .filter-group {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 160px;
+    }
+    .filter-bar-modern label {
+        font-size: 0.82rem;
+        color: #6680a3;
+        font-weight: 500;
+        margin-bottom: 2px;
+        letter-spacing: 0.01em;
+    }
+    .filter-bar-modern .form-control,
+    .filter-bar-modern select {
+        border-radius: 8px;
+        padding: 8px 13px;
+        font-size: .97rem;
+        border: 1.5px solid #e5eaf2;
+        background: #f8fafb;
+        color: #1e293b;
+        transition: border 0.18s;
+        outline: none;
+        box-shadow: none;
+    }
+    .filter-bar-modern .form-control:focus,
+    .filter-bar-modern select:focus {
+        border-color: #388cf4;
+        background: #f1f7fe;
+    }
+    .filter-bar-modern .filter-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-left: auto;
+        min-width: 280px;
+        /* Ensures enough room for both btns at normal width */
+    }
+    .filter-bar-modern .btn-saas {
+        flex: 1 1 0px;
+        min-width: 120px;
+        max-width: 140px;
+        justify-content: center;
+        display: flex;
+        align-items: center;
+        height: 42px;
+        padding: 0 22px;
+        font-size: 1rem;
+        font-weight: 700;
+        border-radius: 8px;
+        border: none;
+        transition: background 0.18s, color 0.18s;
+        box-shadow: 0 1px 8px rgba(19,99,198,0.09);
+        text-align: center;
+    }
+    .filter-bar-modern .btn-saas.primary {
+        background: #1664d3;
+        color: #fff;
+    }
+    .filter-bar-modern .btn-saas.primary:hover,
+    .filter-bar-modern .btn-saas.primary:focus {
+        background: #3690ee;
+        color: #fff;
+    }
+    .filter-bar-modern .btn-saas.secondary {
+        background: #eff6fc;
+        color: #2262b7;
+        font-weight: 600;
+        box-shadow: none;
+    }
+    .filter-bar-modern .btn-saas.secondary:hover {
+        background: #dbeafe;
+        color: #19467b;
+    }
+    @media (max-width: 760px) {
+        .filter-bar-modern {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 16px 10px;
+        }
+        .filter-bar-modern .filter-actions {
+            width: 100%;
+            margin-left: 0;
+            justify-content: stretch;
+            gap: 10px;
+        }
+        .filter-bar-modern .btn-saas {
+            width: 100%;
+            min-width: 80px;
+            max-width: none;
+        }
+    }
+</style>
 
-        <select name="filter" class="form-control" style="max-width:240px">
-            <option value="">Default (Pending + Today)</option>
-            <option value="today" {{ request('filter')=='today'?'selected':'' }}>Today</option>
-            <option value="unverified" {{ request('filter')=='unverified'?'selected':'' }}>Unverified</option>
-            <option value="pending" {{ request('filter')=='pending'?'selected':'' }}>Pending</option>
-            <option value="accepted" {{ request('filter')=='accepted'?'selected':'' }}>Accepted (Last 20)</option>
-            <option value="rejected" {{ request('filter')=='rejected'?'selected':'' }}>Rejected (Last 20)</option>
-            <option value="cancelled" {{ request('filter')=='cancelled'?'selected':'' }}>Cancelled (Last 20)</option>
-            <option value="no_show" {{ request('filter')=='no_show'?'selected':'' }}>No Show (Last 20)</option>
-            <option value="rescheduled" {{ request('filter')=='rescheduled'?'selected':'' }}>Rescheduled (Last 20)</option>
-            <option value="completed" {{ request('filter')=='completed'?'selected':'' }}>Completed (Last 20)</option>
-        </select>
+<div class="filter-bar-modern">
+    <form method="GET" style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap; width:100%;">
+        <div class="filter-group">
+            <label for="date-picker">Date</label>
+            <input
+                id="date-picker"
+                type="date"
+                name="date"
+                value="{{ request('date') }}"
+                class="form-control"
+                style="width: 180px"
+                placeholder="Select Date">
+        </div>
 
-        <button class="btn btn-primary">Search</button>
-        <a href="{{ route('doctor.overall_bookings') }}" class="btn btn-secondary">Reset</a>
-    </div>
-</form>
+        <div class="filter-group">
+            <label for="filter-select">Status</label>
+            <select name="filter" id="filter-select" class="form-control" style="width:220px">
+                <option value="">Default (Pending + Today)</option>
+                <option value="today" {{ request('filter')=='today'?'selected':'' }}>Today</option>
+                <option value="unverified" {{ request('filter')=='unverified'?'selected':'' }}>Unverified</option>
+                <option value="pending" {{ request('filter')=='pending'?'selected':'' }}>Pending</option>
+                <option value="accepted" {{ request('filter')=='accepted'?'selected':'' }}>Accepted (Last 20)</option>
+                <option value="rejected" {{ request('filter')=='rejected'?'selected':'' }}>Rejected (Last 20)</option>
+                <option value="cancelled" {{ request('filter')=='cancelled'?'selected':'' }}>Cancelled (Last 20)</option>
+                <option value="no_show" {{ request('filter')=='no_show'?'selected':'' }}>No Show (Last 20)</option>
+                <option value="rescheduled" {{ request('filter')=='rescheduled'?'selected':'' }}>Rescheduled (Last 20)</option>
+                <option value="completed" {{ request('filter')=='completed'?'selected':'' }}>Completed (Last 20)</option>
+            </select>
+        </div>
+
+        <div class="filter-actions">
+            <button class="btn-saas primary" type="submit">
+                <span style="vertical-align: middle; margin-right:6px;">🔎</span>Search
+            </button>
+            <a href="{{ route('doctor.overall_bookings') }}" class="btn-saas secondary" style="text-decoration: none;">
+                Reset
+            </a>
+        </div>
+    </form>
 </div>
 
 {{-- 📋 BOOKINGS --}}
+<style>
+    .booking-card.status-pending { border-left: 4px solid #f59e42; }     /* orange */
+    .booking-card.status-accepted { border-left: 4px solid #34d399; }   /* green */
+    .booking-card.status-completed { border-left: 4px solid #3b82f6; }  /* blue */
+    .booking-card.status-rejected { border-left: 4px solid #ef4444; }   /* red */
+    /* add thin but visible, use matching background for first-child for fallback */
+    .booking-card { border-left: 4px solid transparent; }
+</style>
 @if($booking_list->count())
 <div class="booking-grid">
 @foreach($booking_list as $booking)
-<div class="booking-card">
+@php
+    $statusClass = '';
+    switch($booking->status) {
+        case 'pending': $statusClass = 'status-pending'; break;
+        case 'accepted': $statusClass = 'status-accepted'; break;
+        case 'completed': $statusClass = 'status-completed'; break;
+        case 'rejected': $statusClass = 'status-rejected'; break;
+        default: $statusClass = '';
+    }
+@endphp
+<div class="booking-card {{ $statusClass }}">
 
 <div class="card-top">
     <div>
